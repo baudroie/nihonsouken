@@ -99,6 +99,10 @@
             const user = document.getElementById('username').value;
             const pass = document.getElementById('password').value;
             const error = document.getElementById('error-message');
+            if (Date.now() >= Date.parse('2027-01-01T00:00:00+09:00')) {
+                error.textContent = 'サービス提供期間外です。';
+                return;
+            }
 
             if (user === 'ccnatiger' && pass === 'ccnatiger') {
                 document.getElementById('login-overlay').style.display = 'none';
